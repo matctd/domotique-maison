@@ -3,11 +3,7 @@
 # falls back to when the server has none at runtime.
 #   DOCKER_BUILDKIT=1 docker build -f deploy/docker/Dockerfile.web --build-arg APP_NAME=my-app \
 #     -t my-app-web .
-# An app that installs from a private package index passes its pull token as a BuildKit secret,
-# never as an ARG, ENV or layer: `REGISTRY_TOKEN` from Compose and from a Mistral Apps build, which
-# hands each module env var to the build as a secret of the same name (`registry_token` from an
-# older Compose).
-# Syntax 1.10 is the first with `env=` secret mounts; `-labs` keeps `COPY --parents`.
+# Syntax 1.10 keeps `COPY --parents`.
 
 FROM node:26-slim AS deps
 # Keep in step with package.json `packageManager` and the CI `bun-version`.
@@ -46,9 +42,7 @@ COPY --parents package.json bun.lock bunfig.toml .npmr[c] patche[s] tools/uv.sh 
 # locked through, so tools/normalise-lockfiles.sh points the lock back at the public registries.
 # KEEP_LOCK_REGISTRIES=1 keeps the lock as it is, for a build that can reach that mirror.
 ARG KEEP_LOCK_REGISTRIES
-RUN --mount=type=secret,id=registry_token \
-    --mount=type=secret,id=REGISTRY_TOKEN,env=REGISTRY_TOKEN \
-    --mount=type=cache,target=/root/.bun/install/cache \
+RUN --mount=type=cache,target=/root/.bun/install/cache \
     bash -c '. tools/uv.sh && bash tools/normalise-lockfiles.sh && bun install --frozen-lockfile'
 COPY . .
 

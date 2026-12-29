@@ -21,15 +21,11 @@ ENV UV_PYTHON_PREFERENCE=only-system \
 ARG KEEP_LOCK_REGISTRIES
 COPY pyproject.toml uv.lock uv.tom[l] ./
 COPY tools/uv.sh tools/normalise-lockfiles.sh tools/
-RUN --mount=type=secret,id=registry_token \
-    --mount=type=secret,id=REGISTRY_TOKEN,env=REGISTRY_TOKEN \
-    --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,target=/root/.cache/uv \
     bash tools/normalise-lockfiles.sh && \
     bash tools/uv.sh sync --all-packages --frozen --no-dev --no-install-local
 COPY . .
-RUN --mount=type=secret,id=registry_token \
-    --mount=type=secret,id=REGISTRY_TOKEN,env=REGISTRY_TOKEN \
-    --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,target=/root/.cache/uv \
     bash tools/normalise-lockfiles.sh && \
     bash tools/uv.sh sync --all-packages --frozen --no-dev
 
@@ -57,9 +53,7 @@ CMD ["sh", "-c", "exec uv run --frozen --no-dev --no-sync --directory apps/api u
 FROM build AS development
 # A stage sees only the build args it declares itself.
 ARG KEEP_LOCK_REGISTRIES
-RUN --mount=type=secret,id=registry_token \
-    --mount=type=secret,id=REGISTRY_TOKEN,env=REGISTRY_TOKEN \
-    --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,target=/root/.cache/uv \
     bash tools/normalise-lockfiles.sh && \
     bash tools/uv.sh sync --all-packages --frozen
 ENV UV_CACHE_DIR=/tmp/uv-cache \
