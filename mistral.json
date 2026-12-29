@@ -4,7 +4,8 @@
   "name": "github__matctd__domotique-maison",
   "deployment": {
     "organizationId": "00616e55-5b34-47d7-a671-5a4ff60313bd",
-    "workspaceId": "08c93a73-1b85-4d26-a25c-750f4c05939e"
+    "workspaceId": "08c93a73-1b85-4d26-a25c-750f4c05939e",
+    "appId": "01a2c23e-1f1e-77a1-92a3-d08e14e93e5e"
   },
   "modules": [
     {
