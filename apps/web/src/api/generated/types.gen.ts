@@ -5,6 +5,20 @@ export type ClientOptions = {
 };
 
 /**
+ * DashboardResponse
+ */
+export type DashboardResponse = {
+    /**
+     * Demo
+     */
+    demo: true;
+    /**
+     * Devices
+     */
+    devices: Array<DeviceResponse>;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +30,52 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * DeviceResponse
+ */
+export type DeviceResponse = {
+    /**
+     * Brand
+     */
+    brand: string;
+    /**
+     * Device Type
+     */
+    device_type: string;
+    /**
+     * Energy Kwh
+     */
+    energy_kwh?: number | null;
+    /**
+     * Humidity Pct
+     */
+    humidity_pct?: number | null;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Power W
+     */
+    power_w?: number | null;
+    /**
+     * Room
+     */
+    room: string;
+    /**
+     * Status
+     */
+    status: string;
+    /**
+     * Temperature C
+     */
+    temperature_c?: number | null;
 };
 
 /**
@@ -53,3 +113,19 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type DomotiqueDashboardData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/dashboard';
+};
+
+export type DomotiqueDashboardResponses = {
+    /**
+     * Successful Response
+     */
+    200: DashboardResponse;
+};
+
+export type DomotiqueDashboardResponse = DomotiqueDashboardResponses[keyof DomotiqueDashboardResponses];
